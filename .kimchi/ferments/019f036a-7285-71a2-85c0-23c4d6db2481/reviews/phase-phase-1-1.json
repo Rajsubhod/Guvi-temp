@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "fermentId": "019f036a-7285-71a2-85c0-23c4d6db2481",
+  "phaseId": "phase-1",
+  "phaseName": "Audit and refactor CSS",
+  "attempt": 1,
+  "timestamp": "2026-06-26T11:06:27.891Z",
+  "goal": "Refactor the 3 CSS files and related TSX/TS files so the project contains zero active Tailwind usage while keeping the library installed; apply the confirmed Welcome.css max-width container pattern, consolidate the font-family into app.css as a global body rule, remove empty className attributes, replace Tailwind utility classes in root.tsx with plain CSS, and update README to remove the Tailwind feature mention.",
+  "summary": "All 7 steps of the CSS audit completed successfully. Final state of /home/rejeo/Projects/guvi-final:\n\n**Step 1** — app/app.css refactored: commented-out Tailwind block preserved (lines 1-15), global reset added (`* { box-sizing, margin, padding }`), body rule added with `font-family: \"Inter\", system-ui, sans-serif;` as the single source of truth, and `.error-main` / `.error-stack` helper classes added for the root.tsx ErrorBoundary refactor.\n\n**Step 2** — app/components/navbar/Navbar.css: duplicated `font-family: \"Inter\", system-ui, sans-serif;` removed from `.navbar` rule; Inter now inherited from the global body rule.\n\n**Step 3** — app/components/welcome/Welcome.css `main` rule now uses the longhand container pattern `margin-inline: auto; max-width: 1200px; margin-block: 12px; padding: 50px 50px;` (replaced buggy `margin: 12px;` shorthand); font-family removed (inherited from global). All other rules preserved byte-for-byte.\n\n**Step 4** — app/components/welcome/Welcome.tsx: 3× empty `className=\"\"` removed from `<main>`, `<h1>`, `<p>`. app/root.tsx ErrorBoundary: `<main className=\"pt-16 p-4 container mx-auto\">` → `className=\"error-main\"`; `<pre className=\"w-full p-4 overflow-x-auto\">` → `className=\"error-stack\"` (helpers already in app.css from step 1).\n\n**Step 5** — README.md: removed `- 🎉 TailwindCSS for styling` bullet from Features list; replaced Styling section body with `This template uses plain CSS for styling.`\n\n**Step 6** — Confirmed `\"tailwindcss\": \"^4.2.2\"` and `\"@tailwindcss/vite\": \"^4.2.2\"` both present in package.json devDependencies (library preserved per user instruction).\n\n**Step 7** — `npm run build` exit code 0. Both build/client/ (58 modules, 483ms, root.css 0.69 kB, home.css 0.47 kB) and build/server/ (13 modules, 48ms, server-build.css 1.16 kB) produced successfully. Transient build/ directory cleaned up.\n\nAll 8 success criteria satisfied with file/test evidence. Zero active Tailwind usage in source. Tailwind library preserved. Production build green.",
+  "stepSummaries": "  1. Strip the remaining active Tailwind directives from app.css (verify the @apply / @import / @theme block is fully commented out). Reorganize app.css to a clean global reset plus a body rule that declares font-family: \"Inter\", system-ui, sans-serif (the single source of truth for the Inter font). Add error-boundary styling helpers (e.g., .error-main, .error-stack) used by the root.tsx ErrorBoundary refactor in step 4. [verified]\n  2. Refactor Navbar.css: keep semantics, remove the duplicated font-family declaration (now handled globally in app.css). Keep raw values, no new tokens. [verified]\n  3. Refactor Welcome.css: replace the buggy `margin-inline: auto; margin: 12px;` with the longhand pattern `margin-inline: auto; max-width: 1200px; margin-block: 12px;`. Remove the duplicated font-family declaration (now in app.css). Tighten selectors. [verified]\n  4. Remove the empty className=\"\" attributes from Welcome.tsx. Replace Tailwind utility classes in root.tsx ErrorBoundary (pt-16 p-4 container mx-auto on main, w-full p-4 overflow-x-auto on pre) with plain CSS classes defined in app.css (e.g., .error-main, .error-stack). [verified]\n  5. Update README.md: remove the 🎉 TailwindCSS bullet from the Features list and remove the Tailwind mention from the Styling section. [verified]\n  6. Confirm tailwindcss and @tailwindcss/vite are still in package.json devDependencies (library preserved per user instruction). [verified]\n  7. Run npm run build to confirm the production build still succeeds after all CSS and TSX edits. [verified]",
+  "diffAvailable": true,
+  "diffFilesChanged": "README.md                  |  3 +-\n app/app.css                | 25 ++++++++++++-\n app/root.tsx               | 13 +++++--\n app/routes.ts              |  8 +++--\n app/routes/home.tsx        |  2 +-\n app/welcome/logo-dark.svg  | 23 ------------\n app/welcome/logo-light.svg | 23 ------------\n app/welcome/welcome.tsx    | 89 ----------------------------------------------\n vite.config.ts             |  3 +-\n 9 files changed, 43 insertions(+), 146 deletions(-)",
+  "flags": [],
+  "derivedGrade": "A",
+  "reviewerRationale": "All gates pass; project checks validate.",
+  "gateVerdicts": [
+    {
+      "id": "F1",
+      "verdict": "pass",
+      "rationale": "Steps 1-6 used proxy/syntactic verification (file greps). Step 7 used real test-level verification — `npm run build` ran end-to-end against the full project artifact (Vite client build + React Router SSR build) and exited 0. The load-bearing logic (CSS compilation, build pipeline integrity, dependency graph) was verified by the real build, so the proxy verifications for steps 1-6 are acceptable.",
+      "evidence": "Step 7 build log: BUILD_EXIT=0; build/client/assets/root-DX5VbF8g.css (0.69 kB) and build/server/assets/server-build-BatWshYE.css (1.16 kB) emitted; 58 client modules + 13 SSR modules transformed. Log archived at .kimchi/ferments/019f036a-7285-71a2-85c0-23c4d6db2481/docs/step-7-build.log."
+    },
+    {
+      "id": "F2",
+      "verdict": "pass",
+      "rationale": "Phase goal achieved: (a) zero active Tailwind directives outside the commented block in app.css; (b) Welcome.css `main` rule uses the longhand max-width container pattern; (c) Inter font-family consolidated to a single body rule in app.css; (d) all empty className attributes removed from Welcome.tsx; (e) root.tsx ErrorBoundary uses plain CSS classes (.error-main, .error-stack) instead of Tailwind utilities; (f) README.md no longer advertises TailwindCSS. All 8 success criteria met with file evidence.",
+      "evidence": "Final verification results — C1.1 (only @import/@theme/@apply matches are in app/app.css lines 1/3/10, all inside the /* ... */ block which closes at line 15); C1.2 (zero Tailwind utility classes in any TSX file); C1.3 (Welcome.css has exactly one `max-width: 1200px` on line 3, zero `margin:` shorthand); C1.4 (Inter mentioned only in app.css — line 4 inside comment, line 24 in active body rule); C1.5 (no `className=\"\"` in Welcome.tsx); C1.6 (no `tailwind` in README.md); C1.7 (both tailwindcss and @tailwindcss/vite in package.json devDependencies); C1.8 (npm run build exit 0 with build artifacts emitted)."
+    },
+    {
+      "id": "F3",
+      "verdict": "pass",
+      "rationale": "Nothing deferred. All 7 planned steps completed and verified. The phase's planned scope (3 CSS files refactored, 2 TSX files updated, README updated, build verified) was fully delivered without skip or follow-up.",
+      "evidence": "All 7 steps recorded as `complete` via complete_ferment_step: ✓1 app.css, ✓2 Navbar.css, ✓3 Welcome.css, ✓4 Welcome.tsx + root.tsx, ✓5 README.md, ✓6 package.json verification, ✓7 npm run build exit 0."
+    }
+  ],
+  "projectChecks": {
+    "discovered": true,
+    "anyFailed": false,
+    "commands": [
+      {
+        "kind": "typecheck",
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "durationMs": 0,
+        "timedOut": false
+      }
+    ]
+  }
+}

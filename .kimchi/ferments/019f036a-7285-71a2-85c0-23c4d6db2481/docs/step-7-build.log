@@ -1,0 +1,38 @@
+
+> build
+> react-router build
+
+The `envFile` option is deprecated, please use `envDir: false` instead.
+The `envFile` option is deprecated, please use `envDir: false` instead.
+Using Vite Environment API
+vite v8.1.0 building client environment for production...
+[2Ktransforming...✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+build/client/.vite/manifest.json                2.07 kB │ gzip:  0.44 kB
+build/client/assets/home-DKmtYqWI.css           0.47 kB │ gzip:  0.27 kB
+build/client/assets/root-DX5VbF8g.css           0.69 kB │ gzip:  0.38 kB
+build/client/assets/about-CA1yWMeL.js           0.16 kB │ gzip:  0.15 kB
+build/client/assets/courses-DvMj9IUY.js         0.16 kB │ gzip:  0.15 kB
+build/client/assets/home-B8JYOv_X.js            0.64 kB │ gzip:  0.41 kB
+build/client/assets/root-yyVbVvHa.js            1.77 kB │ gzip:  0.79 kB
+build/client/assets/lib-SM4E6jZx.js            10.31 kB │ gzip:  4.13 kB
+build/client/assets/components-BwIcfUtD.js     33.36 kB │ gzip: 11.73 kB
+build/client/assets/jsx-runtime-CPvZlgND.js    82.08 kB │ gzip: 27.49 kB
+build/client/assets/entry.client-BZ8gk0Pu.js  185.90 kB │ gzip: 58.64 kB
+
+✓ built in 483ms
+vite v8.1.0 building ssr environment for production...
+[2Ktransforming...✓ 13 modules transformed.
+rendering chunks...
+
+✓ 1 asset cleaned from React Router server build.
+build/server/assets/server-build-BatWshYE.css
+
+computing gzip size...
+build/server/.vite/manifest.json                0.22 kB │ gzip: 0.15 kB
+build/server/assets/server-build-BatWshYE.css   1.16 kB │ gzip: 0.53 kB
+build/server/index.js                          10.48 kB │ gzip: 2.96 kB
+
+✓ built in 48ms
+BUILD_EXIT=0
