@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -8,11 +9,16 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+
 import "./app.css";
 
 import Navbar from "./components/navbar/Navbar";
-import { Provider } from "react-redux";
-import store from './store/store'
+
+import { Provider, useDispatch } from "react-redux";
+import store, { type AppDispatch } from './store/store';
+import { setCourses } from "~/feature/courses/courseSlice";
+
+import { courses as mockCourses } from "./data/courses";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -45,11 +51,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+function AppContent() {
+  const dispatch = useDispatch<AppDispatch>();
+
+  useEffect(() => {
+    dispatch(setCourses(mockCourses));
+  }, [dispatch]);
+
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <Provider store={store}>
-      <Navbar />
-      <Outlet />
+      <AppContent />
     </Provider>
   );
 }

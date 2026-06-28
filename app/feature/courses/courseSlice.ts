@@ -1,33 +1,37 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import type { Course, Instructor, CourseLevel } from "~/data/courses";
+import type { Course } from "~/data/courses";
 
-export const initialState: Course = {
-  id: "",
-  slug: "",
-  title: "",
-  description: "",
-  instructor: {
-    name: "",
-    bio: "",
-  },
-  duration: "",
-  level: "Beginner",
-  price: "",
-  image: "",
-  syllabus: [],
+export interface CourseState {
+  courses: Course[];
+}
+
+const initialState: CourseState = {
+  courses: [],
 };
 
 export const courseSlice = createSlice({
-  name: "counter",
-  initialState: {
-    courses: [initialState]
-  },
+  name: "courses",
+  initialState,
   reducers: {
-    
+    setCourses(state, action: PayloadAction<Course[]>) {
+      state.courses = action.payload;
+    },
+    addCourse(state, action: PayloadAction<Course>) {
+      state.courses.push(action.payload);
+    },
+    updateCourse(state, action: PayloadAction<Course>) {
+      const index = state.courses.findIndex((course) => course.id === action.payload.id);
+      if (index !== -1) {
+        state.courses[index] = action.payload;
+      }
+    },
+    removeCourse(state, action: PayloadAction<string>) {
+      state.courses = state.courses.filter((course) => course.id !== action.payload);
+    },
   },
 });
 
-export const {} = courseSlice.actions;
+export const { setCourses, addCourse, updateCourse, removeCourse } = courseSlice.actions;
 
 export default courseSlice.reducer;

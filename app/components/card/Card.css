@@ -1,13 +1,22 @@
 .card {
     display: block;
-    /* background-color: #f7f7f7; */
-    border: 1px solid #aaa8a6;
+    overflow: hidden;
+    border: 1px solid #c4c1bf;
     border-radius: 0.5rem;
     text-decoration: none;
+    /* background-color: #ffffff; */
 }
 
 .card:hover {
     border-color: #2f2f2f;
+}
+
+.card-image {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    height: 180px;
+    border-bottom: 1px solid #bbbdc48c;
 }
 
 .card-header {
@@ -39,5 +48,5 @@
     display: flex;
     justify-content: space-between;
     padding: 1rem 1rem;
-    font-weight: bold;
+    font-weight: 500;
 }

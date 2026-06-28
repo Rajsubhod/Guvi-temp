@@ -1,20 +1,25 @@
 import React from 'react'
 import { NavLink } from 'react-router'
+import type { Course } from '~/data/courses'
 
 import './Card.css'
 
-function Card() {
+function Card({ course }: { course: Course }) {
   return (
     <NavLink to="#" className="card">
-        <div className="card-header">
-            <span>BEGINNER</span>
-            <span>10 hourse</span>
-        </div>
-        <h2> Java Full Stack</h2>
-        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Odit magni eligendi, voluptatibus iusto itaque delectus ipsum alias quas culpa facere quod sapiente maiores a fuga repellendus numquam praesentium soluta nam?</p>
-        <div className="card-footer">
-            <span>$50</span>
-        </div>
+      {course.image && (
+        <img src={course.image} alt={course.title} className="card-image" />
+      )}
+      <div className="card-header">
+        <span>{course.level}</span>
+        <span>{course.duration}</span>
+      </div>
+      <h2>{course.title}</h2>
+      <p>{course.description}</p>
+      <div className="card-footer">
+        <span>{course.price}</span>
+        {/* <span>{course.instructor.name}</span> */}
+      </div>
     </NavLink>
   )
 }
