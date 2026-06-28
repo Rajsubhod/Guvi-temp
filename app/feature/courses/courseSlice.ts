@@ -4,10 +4,12 @@ import type { Course } from "~/data/courses";
 
 export interface CourseState {
   courses: Course[];
+  selectedCourse: Course | null;
 }
 
 const initialState: CourseState = {
   courses: [],
+  selectedCourse: null,
 };
 
 export const courseSlice = createSlice({
@@ -29,9 +31,12 @@ export const courseSlice = createSlice({
     removeCourse(state, action: PayloadAction<string>) {
       state.courses = state.courses.filter((course) => course.id !== action.payload);
     },
+    getCourseBySlug(state, action: PayloadAction<string>) {
+      state.selectedCourse = state.courses.find((course) => course.slug === action.payload) ?? null;
+    }
   },
 });
 
-export const { setCourses, addCourse, updateCourse, removeCourse } = courseSlice.actions;
+export const { setCourses, addCourse, updateCourse, removeCourse, getCourseBySlug} = courseSlice.actions;
 
 export default courseSlice.reducer;

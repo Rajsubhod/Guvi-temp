@@ -8,13 +8,11 @@ export async function loader(params: Route.LoaderArgs) {
 function courses({
   params,
 }: Route.ComponentProps) {
-  const { type } = params;
+  const type = params?.type ?? "all";
 
-  return type ? (
-    <div className="course-type">Course type: {type}</div>
-  ) : (
-    <Courses />
-  );
+  console.log("route type:", type);
+
+  return <Courses type={type} />;
 }
 
 export default courses

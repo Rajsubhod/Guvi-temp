@@ -4,9 +4,9 @@ import type { Course } from '~/data/courses'
 
 import './Card.css'
 
-function Card({ course }: { course: Course }) {
+function Card({ course } : { course: Course }) {
   return (
-    <NavLink to="#" className="card">
+    <NavLink to={course.slug} className="card">
       {course.image && (
         <img src={course.image} alt={course.title} className="card-image" />
       )}
