@@ -2,7 +2,7 @@
   "id": "019f036a-7285-71a2-85c0-23c4d6db2481",
   "name": "CSS audit no Tailwind",
   "description": "check all the css files and what can be improved do not use tailwind css but also dont remove the library",
-  "status": "planned",
+  "status": "paused",
   "worktree": {
     "path": "/home/rejeo/Projects/guvi-final",
     "branch": "master",
@@ -201,7 +201,7 @@
   "decisions": [],
   "memories": [],
   "createdAt": "2026-06-26T10:12:15.621Z",
-  "updatedAt": "2026-06-26T11:06:27.893Z",
+  "updatedAt": "2026-06-26T13:44:45.617Z",
   "goal": "Audit and refactor all CSS in the React Router app: remove every Tailwind reference (including dormant @apply/@import and unused utility classes in root.tsx), restructure the 3 CSS files for consistency, fix the Welcome.css margin shorthand bug by replacing it with a max-width container pattern (`margin-inline: auto; max-width: 1200px; margin-block: 12px;`), consolidate the duplicated font-family declaration into app.css as a global body rule, remove redundant empty className attributes, and update the README so it no longer advertises TailwindCSS. Keep `tailwindcss` and `@tailwindcss/vite` installed as devDependencies (per user instruction not to remove the library).",
   "successCriteria": [
     "No active Tailwind directives (@import \"tailwindcss\", @apply, @theme) outside the existing commented-out block in app.css. Verified by grep -nE \"@import \\\"tailwindcss\\\"|@apply |@theme \" app/app.css app/components/*/*.css returning only matches inside /* ... */.",

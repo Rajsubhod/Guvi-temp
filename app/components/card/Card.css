@@ -1,0 +1,43 @@
+.card {
+    display: block;
+    /* background-color: #f7f7f7; */
+    border: 1px solid #aaa8a6;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+.card:hover {
+    border-color: #2f2f2f;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    color: #6b7280;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+h2 {
+    font-weight: bold; 
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: #111827;
+    padding: 0 1rem;
+}
+
+p {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: #6b7280;
+    padding: 0 1rem;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    font-weight: bold;
+}

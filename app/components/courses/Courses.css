@@ -1,0 +1,21 @@
+.container {
+    margin-inline: auto;
+    max-width: 1200px;
+    margin-block: 12px;
+    padding: 50px 50px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-weight: bold;
+    font-size: 1.75rem;
+}
+
+.courses {
+    margin-top: 5rem; 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
