@@ -1,18 +1,18 @@
-main {
+.welcome-page {
     margin-inline: auto;
     max-width: 1200px;
     margin-block: 12px;
     padding: 50px 50px;
 }
 
-h1 {
+.welcome-title {
     font-weight: bold;
     font-size: 3rem;
     line-height: 1.2;
     color: #111827;
 }
 
-p {
+.welcome-page p {
     margin-top: 1rem;
     font-size: 1.125rem;
     line-height: 1.75rem;

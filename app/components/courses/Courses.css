@@ -1,4 +1,4 @@
-.container {
+.course-container {
     margin-inline: auto;
     max-width: 1200px;
     margin-block: 12px;
@@ -8,7 +8,7 @@
     align-items: center;
 }
 
-h1 {
+.courses-title {
     font-weight: bold;
     font-size: 1.75rem;
 }

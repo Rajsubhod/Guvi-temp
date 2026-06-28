@@ -5,8 +5,8 @@ import './Welcome.css'
 
 function Welcome() {
   return (
-    <main>
-      <h1>
+    <main className='welcome-page'>
+      <h1 className="welcome-title">
         Learn to build, one course at a time.
       </h1>
       <p>

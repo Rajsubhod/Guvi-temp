@@ -4,8 +4,8 @@ import './Courses.css'
 
 function Courses() {
   return (
-    <div className="container">
-      <h1>All {} Courses</h1>
+    <div className="course-container">
+      <h1 className="courses-title">All {} Courses</h1>
       <div className="courses">
       <Card />
       <Card />
