@@ -17,8 +17,7 @@ function Card({ course } : { course: Course }) {
       <h2>{course.title}</h2>
       <p>{course.description}</p>
       <div className="card-footer">
-        <span>{course.price}</span>
-        {/* <span>{course.instructor.name}</span> */}
+        <span>{course.price === 0 ? "Free" : `$${course.price}`}</span>
       </div>
     </NavLink>
   )
