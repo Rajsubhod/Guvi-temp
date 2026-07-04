@@ -8,9 +8,9 @@ function Navbar() {
     <nav className="navbar">
       <div className="content">
         <Link to="/" className="logo">
-          LearnHub
+          <img src="https://www.guvi.in/assets/CPYoUJqK-hcl-guvi.webp" alt="LearnHub Logo" />
         </Link>
-        <div className="links">
+        {/* <div className="links">
            <NavLink
             to="/"
             className={({ isActive }) =>
@@ -35,6 +35,14 @@ function Navbar() {
           >
             About
           </NavLink>
+        </div> */}
+        <div className="auth-buttons">
+          <Link to="/login" className="login-button">
+            Login
+          </Link>
+          <Link to="/signup" className="signup-button">
+            Sign Up
+          </Link>
         </div>
       </div>
     </nav>
