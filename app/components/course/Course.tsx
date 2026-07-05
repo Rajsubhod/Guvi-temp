@@ -29,15 +29,15 @@ function Course({ slug }: CourseProps) {
     <main className="course-info">
       <CourseForm course={selectedCourse} />
       <CourseHeaderContent course={selectedCourse} />
-      {/* <CourseNav course={course}/> */}
-      {/* <CourseAbout course={course}/> */}
-      {/* <CourseTopic course={course}/> */}
-      {/* <CourseCertificate course={course}/> */}
-      {/* <CourseBenefits course={course}/> */}
-      {/* <CourseRequirements course={course}/> */}
-      {/* <CourseTestimonials course={course}/> */}
-      {/* <CourseBonus course={course}/> */}
-      {/* <COurseFAQ course={course}/> */}
+      <CourseNav course={selectedCourse} />
+      <CourseAbout course={selectedCourse} />
+      <CourseTopic course={selectedCourse} />
+      {/* <CourseCertificate course={selectedCourse}/> */}
+      {/* <CourseBenefits course={selectedCourse}/> */}
+      {/* <CourseRequirements course={selectedCourse}/> */}
+      {/* <CourseTestimonials course={selectedCourse}/> */}
+      {/* <CourseBonus course={selectedCourse}/> */}
+      {/* <COurseFAQ course={selectedCourse}/> */}
     </main>
   );
 }
@@ -125,10 +125,59 @@ const CourseForm = ({ course }: { course: Course }) => {
           <button className="course-info-form-btn" type="submit">
             Enroll Now
           </button>
-          <div>
-            {course.enrolled} enrolled in this course
-          </div>
+          <div>{course.enrolled} enrolled in this course</div>
         </form>
+      </div>
+    </div>
+  );
+};
+
+const CourseNav = ({ course }: { course: Course }) => {
+  return <div className="course-info-nav">NAV</div>;
+};
+
+const CourseAbout = ({ course }: { course: Course }) => {
+  return (
+    <div className="course-info-about">
+      <h2>{course.title} Overview</h2>
+      <p>{course.overwiew}</p>
+    </div>
+  );
+};
+
+const CourseTopic = ({ course }: { course: Course }) => {
+  const syllabus = course.syllabus as Record<string, string[]>;
+  const [openLevel, setOpenLevel] = React.useState<string | null>(null);
+
+  const toggle = (level: string) => {
+    setOpenLevel((prev) => (prev === level ? null : level));
+  };
+
+  return (
+    <div className="course-info-topic">
+      <h2>{course.title} Course Topics You will Learn</h2>
+      <div className="course-info-topic-container">
+        {Object.entries(syllabus).map(([level, topics]) => {
+          const isOpen = openLevel === level;
+          return (
+            <div
+              key={level}
+              className={`course-info-topic-level ${isOpen ? "open" : ""}`}
+            >
+              <h3 onClick={() => toggle(level)}>
+                <span>{level}</span>
+                <span className="chev">▾</span>
+              </h3>
+              <ul className={`course-info-topic-list ${isOpen ? "open" : ""}`}>
+                {topics && topics.length > 0 ? (
+                  topics.map((topic, index) => <li key={index}>{topic}</li>)
+                ) : (
+                  <li>No topics listed.</li>
+                )}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
