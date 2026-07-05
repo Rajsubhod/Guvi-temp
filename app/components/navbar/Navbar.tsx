@@ -7,9 +7,50 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="content">
-        <Link to="/" className="logo">
-          <img src="https://www.guvi.in/assets/CPYoUJqK-hcl-guvi.webp" alt="LearnHub Logo" />
-        </Link>
+        <div className="logo-and-links">
+          <Link to="/" className="logo">
+            <img
+              src="https://www.guvi.in/assets/CPYoUJqK-hcl-guvi.webp"
+              alt="LearnHub Logo"
+            />
+          </Link>
+
+          <div className="links">
+            <NavLink
+              to="/"
+              className={({ isActive }) => (isActive ? "active link" : "link")}
+            >
+              Home
+            </NavLink>
+            <div className="courses-dropdown">
+              <NavLink
+                to="/courses"
+                className={({ isActive }) =>
+                  isActive ? "active link courses-link" : "link courses-link"
+                }
+              >
+                Courses <span className="dropdown-arrow">⌄</span>
+              </NavLink>
+              <div className="dropdown-menu">
+                <Link to="/courses/free" className="dropdown-item">
+                  Free Courses
+                </Link>
+                <Link to="/courses/paid" className="dropdown-item">
+                  Paid Courses
+                </Link>
+              </div>
+            </div>
+            <NavLink
+              to="/about"
+              className={({ isActive }: { isActive: boolean }) =>
+                isActive ? "active link" : "link"
+              }
+            >
+              About
+            </NavLink>
+          </div>
+        </div>
+
         {/* <div className="links">
            <NavLink
             to="/"

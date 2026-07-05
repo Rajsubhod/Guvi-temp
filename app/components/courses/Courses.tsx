@@ -84,13 +84,9 @@ function Courses({ type }: CoursesProps) {
             onChange={(e) => setSortBy(e.target.value)}
           >
             <option value="popularity">Popularity</option>
-
             <option value="lowest">Price: Low to High</option>
-
             <option value="highest">Price: High to Low</option>
-
             <option value="alphabetical-asc">Alphabetical A-Z</option>
-
             <option value="alphabetical-desc">Alphabetical Z-A</option>
           </select>
 

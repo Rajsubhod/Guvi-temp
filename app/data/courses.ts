@@ -31,6 +31,7 @@ export interface Course {
   syllabus: {};
   ratings: number;
   ratedBy: number;
+  enrolled: number;
 }
 
 export const languages: Language[] = [
@@ -73,6 +74,7 @@ export const courses: Course[] = [
       Intermediate: ["Context API", "custom hooks", "performance optimization"],
       Advanced: ["Server-side rendering", "React Router", "testing with React Testing Library"],
     },
+    enrolled: 1500,
   },
   {
     id: "c2",
@@ -96,6 +98,7 @@ export const courses: Course[] = [
       Intermediate: ["Node.js APIs", "Express routing", "MongoDB integration"],
       Advanced: ["Authentication", "deployment", "CI/CD pipelines"],
     },
+    enrolled: 800,
   },
   {
     id: "c3",
@@ -119,6 +122,7 @@ export const courses: Course[] = [
       Intermediate: ["pandas dataframes", "data cleaning", "visualization"],
       Advanced: ["machine learning intro", "model evaluation", "project workflow"],
     },
+    enrolled: 950,
   },
   {
     id: "c4",
@@ -142,6 +146,7 @@ export const courses: Course[] = [
       Intermediate: ["Spring Boot", "REST API design"],
       Advanced: ["security", "microservices", "deployment"],
     },
+    enrolled: 600,
   },
   {
     id: "c5",
@@ -165,5 +170,6 @@ export const courses: Course[] = [
       Intermediate: ["prototyping", "user research", "accessibility"],
       Advanced: ["design systems", "motion design", "portfolio strategy"],
     },
+    enrolled: 500,
   },
 ];
